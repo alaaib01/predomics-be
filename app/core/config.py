@@ -17,22 +17,20 @@ class Settings(BaseSettings):
     DESCRIPTION: str = "FastAPI backend serving React frontend"
     
     # Server Configuration
-    HOST: str = Field(default="0.0.0.0", env="HOST")
-    PORT: int = Field(default=8000, env="PORT")
-    DEBUG: bool = Field(default=False, env="DEBUG")
+    HOST: str = Field(default="0.0.0.0")
+    PORT: int = Field(default=8000)
+    DEBUG: bool = Field(default=False)
     
     # CORS Configuration
     ALLOWED_ORIGINS: List[str] = Field(
-        default=["http://localhost:3000", "http://localhost:5173"],
-        env="ALLOWED_ORIGINS"
+        default=["http://localhost:3000", "http://localhost:5173"]
     )
     
     # Security
     SECRET_KEY: str = Field(
-        default="your-secret-key-change-in-production",
-        env="SECRET_KEY"
+        default="your-secret-key-change-in-production"
     )
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=30, env="ACCESS_TOKEN_EXPIRE_MINUTES")
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=30)
     
     # Database (Example - uncomment and configure as needed)
     # DATABASE_URL: str = Field(default="sqlite:///./app.db", env="DATABASE_URL")
@@ -41,7 +39,7 @@ class Settings(BaseSettings):
     STATIC_DIR: str = "dist"
     
     # Logging
-    LOG_LEVEL: str = Field(default="INFO", env="LOG_LEVEL")
+    LOG_LEVEL: str = Field(default="INFO")
     
     class Config:
         env_file = ".env"

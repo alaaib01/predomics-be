@@ -1,6 +1,7 @@
 """
 Main FastAPI Application Entry Point
 """
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
@@ -11,6 +12,16 @@ from app.api.v1.router import api_router
 from app.middleware.error_handler import add_exception_handlers
 from app.middleware.request_id import RequestIDMiddleware
 from app.static import setup_static_files
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """
+    Lifespan context manager for startup and shutdown events
+    """
+    # Startup: Initialize database connections, cache, etc.
+    yield
+    # Shutdown: Close database connections, cleanup resources, etc.
 
 
 def create_application() -> FastAPI:
@@ -24,6 +35,7 @@ def create_application() -> FastAPI:
         docs_url="/api/docs" if settings.DEBUG else None,
         redoc_url="/api/redoc" if settings.DEBUG else None,
         openapi_url="/api/openapi.json" if settings.DEBUG else None,
+        lifespan=lifespan,
     )
 
     # Setup logging
@@ -53,24 +65,6 @@ def create_application() -> FastAPI:
 
 
 app = create_application()
-
-
-@app.on_event("startup")
-async def startup_event():
-    """
-    Actions to perform on application startup
-    """
-    # Initialize database connections, cache, etc.
-    pass
-
-
-@app.on_event("shutdown")
-async def shutdown_event():
-    """
-    Actions to perform on application shutdown
-    """
-    # Close database connections, cleanup resources, etc.
-    pass
 
 
 if __name__ == "__main__":
